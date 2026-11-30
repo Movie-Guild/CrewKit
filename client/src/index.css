@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  /* Ohne das: Standard ist weiss. Seit das Beta-Banner site-weit ausserhalb der
+     einzelnen Seiten-Wrapper sitzt (siehe App.jsx), lag darunter kein dunkler
+     Hintergrund mehr -- Silber-/Amber-Text auf Weiss war praktisch unlesbar.
+     Nutzermeldung 2026-09-29. */
+  background-color: rgb(var(--fp-dark));   /* Wert je Design: src/design/pixel.css */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Karte (EquipmentMap.jsx): helle OpenStreetMap-Kacheln passend zum dunklen Design abdunkeln (2026-10-15) */
+.leaflet-tile-pane .ck-dark-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.6);
+}
+
+/* Quellenangabe der Karten (OpenStreetMap-Pflicht), alle Karten. B15 (2026-10-28): vorher 50 % Deckkraft = Kontrast 3,6:1,
+   stand nur in EquipmentMap.jsx und galt fuer die Karte auf der Detailseite nur zufaellig */
+.leaflet-container .leaflet-control-container .leaflet-control-attribution {
+  background: rgba(13, 18, 36, 0.85);
+  color: rgba(192, 200, 216, 0.85);
+  font-size: 10px;
+}
+.leaflet-container .leaflet-control-container .leaflet-control-attribution a { color: rgb(var(--fp-cyan)); }
+
+/* Lange Wörter (Namen, Titel, Links, Adressen) dürfen nie die Seite breiter machen als den Bildschirm (4.11.2026, Randfall-Runde):
+   ein 100-Zeichen-Name ohne Leerzeichen zog die Anbieter-Seite am Handy auf 529 px Breite (seitliches Scrollen). `anywhere` zählt die Umbruchstellen
+   auch bei der Mindestbreite mit (anders als `break-word`), darum schrumpfen auch Flex-Zeilen. `:where` = keine Spezifität, Komponenten können überschreiben. */
+:where(main, footer) :where(h1, h2, h3, h4, p, li, dd, blockquote, figcaption) {
+  overflow-wrap: anywhere;
+}
+
+/* Handy (28.11.2026): Cookie-Hinweis und die Leiste „Nachricht / Anfragen“ an Anzeigen sassen auf derselben Hoehe,
+   der Hinweis verdeckte „Anfragen“. Mit Leiste rutscht der Hinweis darueber (61 px = Leiste). :has fehlt in sehr alten
+   Browsern -- dort bleibt es wie vorher. */
+@media (max-width: 767px) {
+  html:has(.ck-sticky-bar) .ck-cookie-banner { bottom: calc(56px + 61px + env(safe-area-inset-bottom)); }
+}
+
+/* WCAG 2.2, 2.4.11 „Fokus nicht verdeckt“ (28.11.2026): Kopfzeile (sticky, ca. 64 px) und am Handy Tab-Leiste (56 px),
+   Anfrage-Leiste (61 px) und Cookie-Hinweis liegen fest über dem Inhalt. Beim Springen mit der Tab-Taste und bei
+   Sprungmarken scrollt der Browser das Ziel mit diesem Abstand in Sicht, statt es unter eine Leiste zu schieben. */
+html { scroll-padding-top: 80px; }
+@media (max-width: 767px) {
+  html { scroll-padding-bottom: calc(56px + 61px + env(safe-area-inset-bottom)); }
+}
+
+/* Beide Designs sind dunkel (28.11.2026): native Bedienelemente (Datums-Auswahl, Auswahllisten, Scrollbalken) dunkel zeichnen. */
+:root { color-scheme: dark; }

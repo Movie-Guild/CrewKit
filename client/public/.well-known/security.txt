@@ -1,0 +1,6 @@
+# CrewKit – Meldeweg fuer Sicherheitsluecken (RFC 9116)
+# Bitte Luecken zuerst an diese Adresse melden und nicht oeffentlich machen. Wir antworten so schnell wie moeglich.
+Contact: mailto:support@example.org
+Expires: 2027-10-29T00:00:00.000Z
+Preferred-Languages: de, en
+Canonical: https://example.org/.well-known/security.txt

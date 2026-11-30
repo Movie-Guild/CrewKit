@@ -1,0 +1,78 @@
+{
+  "short_name": "CrewKit",
+  "name": "CrewKit - Equipment & Talent für Film-Projekte",
+  "icons": [
+    {
+      "src": "CrewKitLogo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "logo192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "logo512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#15121F",
+  "background_color": "#15121F",
+  "id": "/",
+  "scope": "/",
+  "lang": "de",
+  "dir": "ltr",
+  "description": "Equipment, Studios und Drehorte leihen, Crew finden, Filmprojekte im Team planen.",
+  "orientation": "portrait-primary",
+  "categories": [
+    "photo",
+    "productivity",
+    "social"
+  ],
+  "shortcuts": [
+    {
+      "name": "Entdecken",
+      "url": "/equipment?art=all",
+      "icons": [
+        {
+          "src": "kurzbefehl-entdecken.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Nachrichten",
+      "url": "/messaging",
+      "icons": [
+        {
+          "src": "kurzbefehl-nachrichten.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Projekte",
+      "url": "/projects",
+      "icons": [
+        {
+          "src": "kurzbefehl-projekte.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

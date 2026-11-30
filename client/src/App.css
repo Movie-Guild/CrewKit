@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------------------------
+   Handy-Massstab (2026-10-17, CREWKIT_PROJEKTAUFBAU.md 21.4) -- Rueckmeldung Gruender: "uebersichtlich,
+   aber kein Rentner-Handy-Vibe". Gilt NUR unter 640 px (Telefone). Grosse Schriftstufen und Abstaende
+   werden eine Stufe kleiner, auf allen Seiten gleich -- statt ~100 Dateien einzeln anzupassen.
+   Steht bewusst NACH @tailwind utilities (gleiche Spezifitaet, spaetere Regel gewinnt). Ab 640 px greift
+   nichts davon: Klassen mit sm:/md:/lg: und alle Laptop-Ansichten bleiben unveraendert.
+   --------------------------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  /* Schrift */
+  .text-lg  { font-size: 1rem;     line-height: 1.5rem; }
+  .text-xl  { font-size: 1.125rem; line-height: 1.625rem; }
+  .text-2xl { font-size: 1.25rem;  line-height: 1.75rem; }
+  .text-3xl { font-size: 1.5rem;   line-height: 2rem; }
+  .text-4xl { font-size: 1.75rem;  line-height: 2.25rem; }
+  .text-5xl { font-size: 2rem;     line-height: 2.5rem; }
+
+  /* Innenabstand */
+  .p-5  { padding: 1rem; }
+  .p-6  { padding: 1rem; }
+  .p-8  { padding: 1.25rem; }
+  .p-10 { padding: 1.5rem; }
+  .px-5 { padding-left: 1rem;    padding-right: 1rem; }
+  .px-6 { padding-left: 1rem;    padding-right: 1rem; }
+  .px-8 { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .py-3  { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+  .py-4  { padding-top: 0.75rem;  padding-bottom: 0.75rem; }
+  .py-6  { padding-top: 1rem;     padding-bottom: 1rem; }
+  .py-8  { padding-top: 1.25rem;  padding-bottom: 1.25rem; }
+  .py-10 { padding-top: 1.5rem;   padding-bottom: 1.5rem; }
+  .py-12 { padding-top: 1.75rem;  padding-bottom: 1.75rem; }
+  .py-16 { padding-top: 2rem;     padding-bottom: 2rem; }
+  .py-20 { padding-top: 2.5rem;   padding-bottom: 2.5rem; }
+
+  /* Aussenabstand und Luecken */
+  .mb-6  { margin-bottom: 1rem; }
+  .mb-8  { margin-bottom: 1.25rem; }
+  .mb-10 { margin-bottom: 1.5rem; }
+  .mb-12 { margin-bottom: 1.75rem; }
+  .mt-6  { margin-top: 1rem; }
+  .mt-8  { margin-top: 1.25rem; }
+  .mt-10 { margin-top: 1.5rem; }
+  .mt-12 { margin-top: 1.75rem; }
+  .gap-6 { gap: 1rem; }
+  .gap-8 { gap: 1.25rem; }
+  .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem;    margin-bottom: 0; }
+  .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; margin-bottom: 0; }
+
+  /* Eingabefelder: mindestens 16 px Schrift -- darunter zoomt das iPhone beim Antippen in die Seite */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea { font-size: 16px; }
+
+  /* Eingabefelder in einer Zeile (Datum + Bezeichnung + Knopf usw.) duerfen schmaler werden als ihr
+     Platzhalter -- sonst ragte z. B. "Projekt anlegen" 50 px ueber den Rand (Flex-Standard min-width: auto). */
+  .flex > input,
+  .flex > select,
+  .flex > textarea { min-width: 0; }
+}
+
+/* Tab-Leiste unten auf dem Handy (BottomTabBar.jsx, 2026-10-19): Platz schaffen, damit nichts darunter verschwindet */
+@media (max-width: 767px) {
+  body { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+  /* Hinweis-Meldungen (react-toastify) ueber der Leiste statt darunter */
+  .Toastify__toast-container--bottom-right,
+  .Toastify__toast-container--bottom-center,
+  .Toastify__toast-container--bottom-left { bottom: calc(60px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* Wisch-Leisten (Chips, Bilder) ohne sichtbaren Rollbalken (2026-10-19) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

@@ -1,0 +1,115 @@
+# CrewKit -- portables Deployment (Docker). Laeuft identisch auf dem Raspberry Pi
+# (ARM, Docker Engine installiert) und auf jedem "richtigen" Server (Hetzner,
+# DigitalOcean ...) -- kein Code-Unterschied, nur eine andere .env-Datei.
+#
+# Start: docker compose up -d --build
+# Logs:  docker compose logs -f
+# Stop:  docker compose down          (Daten in den Volumes bleiben erhalten)
+#
+# Siehe CREWKIT_CORE.md, Abschnitt "PORTABLES DEPLOYMENT (Docker)" fuer die
+# vollstaendige Anleitung inkl. Erstlauf (Datenbank anlegen, Admin-Account).
+#
+# ⚠️ Port 443 + die Let's-Encrypt-Volumes unten sind seit 2026-09-25 fuer das
+# example.org-Testdeployment eingerichtet und gehoeren zusammen mit
+# client/nginx.conf (dort hart auf diese Domain verdrahtet). Fuer ein zusaetzliches
+# Deployment mit anderer Domain (z.B. der Pi) braucht es eine eigene nginx.conf +
+# ggf. angepasste Volume-Pfade -- die "identisch ueberall"-Aussage oben gilt bis
+# dahin nur fuer den Kern (Flask+React), nicht mehr fuer die HTTPS-Terminierung.
+
+# Docker-eigene Logs (stdout/stderr) je Dienst hoechstens 3 x 10 MB (2026-10-27, B7): vorher unbegrenzt (Standard
+# json-file ohne Rotation). Zugriffs-Logs mit IP stehen nicht dort, sondern in ./logs (logrotate, 14 Tage).
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+# Haertung der Container (Audit I3, seit 30.10.2026 im Betrieb; vorher als docker-compose.hardening.yml im CI-Job "container-smoke" erprobt):
+# Ein Angreifer, der in einem Container Code ausfuehrt (z. B. ueber eine Luecke in einem Paket), bekommt keine zusaetzlichen Linux-Rechte
+# (cap_drop: ALL) und kann sie nicht nachtraeglich erweitern (no-new-privileges, blockt setuid-Programme). Rueckgaengig: die Zeilen
+# "<<: *hardened" und "cap_add" entfernen. Der CI-Job container-smoke startet genau diese Datei und prueft die Haertung.
+x-hardened: &hardened
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+services:
+  web:
+    <<: *hardened          # gunicorn laeuft als "appuser" auf Port 5555: braucht keine besonderen Rechte
+    logging: *default-logging
+    build: ./server
+    restart: unless-stopped
+    env_file:
+      - .env.local
+    environment:
+      # env_file oben setzt echte Container-Umgebungsvariablen -- config.py's eigener
+      # load_dotenv('../.env.local')-Aufruf findet im Container keine Datei (anderer
+      # Pfad als lokal), das ist unschaedlich, os.getenv() liest trotzdem aus der
+      # Umgebung. DATABASE_URI hier explizit setzen, falls .env.local noch auf einen
+      # lokalen Dev-Pfad zeigt.
+      DATABASE_URI: sqlite:///app.db
+      # Ohne das puffert Python print()-Ausgaben (z.B. die send_email()-Fehlermeldungen)
+      # und schreibt sie oft erst mit grosser Verzoegerung oder gar nicht in die Logs,
+      # weil stdout im Container kein Terminal ist. Gefunden beim EMAIL_PASSWORD-Test
+      # 2026-09-28: send_email()-Meldungen fehlten komplett in logs/gunicorn/error.log.
+      PYTHONUNBUFFERED: "1"
+      # Anfrage-Grenzen zaehlen in Valkey (Dienst unten) statt je Worker im Speicher -- siehe server/config.py
+      RATELIMIT_STORAGE_URI: redis://valkey:6379/0
+    volumes:
+      - crewkit_db:/app/instance
+      - crewkit_uploads:/app/uploads
+      # Zugriffslogs als echte Dateien (statt nur stdout/Docker-Log) -- damit
+      # logrotate-crewkit.conf (Repo-Wurzel) sie nach 14 Tagen automatisch
+      # loeschen kann, wie in der Datenschutzerklaerung zugesagt.
+      - ./logs/gunicorn:/app/logs
+    expose:
+      - "5555"
+    depends_on:
+      - valkey
+
+  # Gemeinsamer Zaehler fuer die Anfrage-Grenzen (Login, Uploads ...) aller Gunicorn-Worker (2026-10-16,
+  # CREWKIT_PROJEKTAUFBAU.md 20.2). Valkey = Open-Source-Fork von Redis (BSD, Linux Foundation). Kein Port nach
+  # aussen, nur im internen Docker-Netz. Nichts auf Platte (--save "", kein AOF): Zaehler sind nur kurzlebig.
+  # Hoechstens 32 MB; voll -> aelteste ablaufende Zaehler fallen weg. Wird bei Web-Deploys nicht neu gebaut,
+  # die Zaehler ueberleben also einen Deploy.
+  valkey:
+    <<: *hardened
+    cap_add:               # das Start-Skript des Images wechselt per gosu vom Systemnutzer zu "valkey" und passt Besitzer an
+      - CHOWN
+      - SETGID
+      - SETUID
+    logging: *default-logging
+    # 8.1.12 (21.11.2026): Sicherheits-Update (Absturz bei maxmemory-clients, das nutzen wir nicht; dazu Fehlerkorrekturen)
+    # -- wird bei Web-Deploys nicht neu gestartet, nach dem Push einmal: docker compose up -d valkey
+    image: valkey/valkey:8.1.12-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--save", "", "--appendonly", "no", "--maxmemory", "32mb", "--maxmemory-policy", "volatile-ttl"]
+
+  frontend:
+    <<: *hardened
+    cap_add:               # nginx: Ports 80/443 oeffnen, Arbeits-Prozesse unter dem Nutzer "nginx" starten, Zwischenordner uebergeben
+      - CHOWN
+      - SETGID
+      - SETUID
+      - NET_BIND_SERVICE
+    logging: *default-logging
+    build: ./client
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "443:443"
+    volumes:
+      # Let's Encrypt Zertifikate (read-only) + ACME-Challenge-Verzeichnis fuer
+      # Erneuerung ohne Downtime -- liegen auf dem Host, nicht im Image, damit
+      # certbot (auf dem Host) sie erneuern kann, ohne den Container neu zu bauen.
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot
+      # Gleicher Grund wie bei web oben: echte Log-Dateien fuer logrotate.
+      - ./logs/nginx:/var/log/crewkit
+    depends_on:
+      - web
+
+volumes:
+  crewkit_db:
+  crewkit_uploads:

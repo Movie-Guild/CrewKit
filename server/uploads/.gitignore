@@ -1,0 +1,5 @@
+# Hochgeladene Bilder werden NICHT versioniert (nur die Ordnerstruktur).
+*
+!.gitignore
+!*/
+!*/.gitkeep

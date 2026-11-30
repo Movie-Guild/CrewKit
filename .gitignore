@@ -1,0 +1,38 @@
+# Secrets
+.env*
+# Zugangsdaten-Übersichten -- dürfen NIE in dieses (öffentlich gepushte) Repo
+ZUGANGSDATEN_GEHEIM.md
+ZUGANGSDATEN_GEHEIM.pdf
+TESTNUTZER_ZUGANGSDATEN.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# SQLite Datenbank (wird auf dem Server neu erstellt)
+server/instance/
+
+# React Build-Output (wird auf dem Server neu gebaut)
+client/build/
+node_modules/
+client/node_modules/
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+# Ausgabe von tools/run_all.sh (je Rechner)
+tools/last_run.json
+tools/.run_all_logs/
+
+# Zweites venv mit Python 3.11 (gleich wie live), siehe tools/run_all.sh
+venv311/

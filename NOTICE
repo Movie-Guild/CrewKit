@@ -1,0 +1,12 @@
+CrewKit
+Copyright (c) 2026 CrewKit-Projekt (https://movie-guild.org)
+
+Dieses Programm steht unter der European Union Public Licence v. 1.2 (EUPL-1.2), siehe Datei LICENSE.
+
+Es baut auf einem Grundgerüst unter MIT-Lizenz auf:
+Copyright (c) 2024 Macolister Bispo (siehe LICENSES/MIT-original-scaffold.txt).
+
+Einzelne Standard-Dateien stammen aus den Vorlagen von Create React App und Tailwind CSS (beide MIT-Lizenz).
+
+Weitere Fremd-Bausteine und ihre Lizenzen: THIRD_PARTY_NOTICES.
+Name und Logo sind nicht Teil der Code-Lizenz: TRADEMARKS.md.

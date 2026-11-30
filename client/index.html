@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de" data-design="pixel">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/CrewKitLogo.svg" type="image/svg+xml"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#15121F" />
+    <!-- Beide Designs sind dunkel: Browser zeichnen Datumsfelder, Auswahllisten und Scrollbalken passend dunkel (28.11.2026) -->
+    <meta name="color-scheme" content="dark">
+    <!-- iPhone: als App vom Home-Bildschirm (2026-10-20) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="CrewKit" />
+    <meta
+      name="description"
+      content="Kamera, Licht, Ton, Kostüme und Drehorte von Leuten aus der Film-Community leihen, Crew finden und Projekte gemeinsam planen. Für Schule, Uni und Hobby."
+    />
+    <!-- Link-Vorschau (WhatsApp, Signal, Instagram, Mastodon) – gilt für alle App-Seiten (2026-10-28) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CrewKit" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content="CrewKit – Film-Equipment leihen, Crew finden, Projekte planen" />
+    <meta property="og:description" content="Für alle, die Filme machen – in der Schule, an der Uni oder einfach so. Technik und Drehorte aus der Community, Crew und Projekte an einem Ort." />
+    <meta property="og:image" content="https://example.org/og-bild.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CrewKit – Film-Equipment leihen, Crew finden, Projekte planen" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Suchmaschinen (2026-10-28): "noindex" steht NICHT mehr hier, sondern im Header X-Robots-Tag (client/nginx.conf,
+         $ck_robots_tag) – diese Datei gilt für alle App-Seiten, in den Index darf aber nur die Startseite "/".
+         robots.txt sperrt alle anderen App-Pfade. -->
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@graph":[
+        {"@type":"Organization","@id":"https://example.org/#org","name":"CrewKit","url":"https://example.org/","logo":"https://example.org/logo512.png"},
+        {"@type":"WebSite","@id":"https://example.org/#web","name":"CrewKit","url":"https://example.org/","inLanguage":"de-DE","publisher":{"@id":"https://example.org/#org"}}
+      ]}
+    </script>
+
+    <!-- AI Training/Scraping Prevention -->
+    <meta name="GPTBot" content="noindex, nofollow" />
+    <meta name="ChatGPT-User" content="noindex, nofollow" />
+    <meta name="CCBot" content="noindex, nofollow" />
+    <meta name="anthropic-ai" content="noindex, nofollow" />
+    <meta name="Claude-Web" content="noindex, nofollow" />
+    <meta name="Google-Extended" content="noindex, nofollow" />
+    <meta name="PerplexityBot" content="noindex, nofollow" />
+    <meta name="Applebot-Extended" content="noindex, nofollow" />
+    <meta name="Bytespider" content="noindex, nofollow" />
+
+    <!-- Privacy -->
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <link rel="apple-touch-icon" href="/logo192.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>CrewKit – Film-Equipment leihen, Crew finden, Projekte planen</title>
+  </head>
+  <body>
+    <noscript>CrewKit braucht JavaScript. Ohne JavaScript: <a href="/leihen">Film-Equipment leihen in Düsseldorf und Köln</a>.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/index.jsx"></script>
+  </body>
+</html>

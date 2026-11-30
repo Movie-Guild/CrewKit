@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de" data-design="pixel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15121F">
+  <title>CrewKit – keine Verbindung</title>
+  <style>
+    /* Design-Schalter: "pixel" (Standard seit 28.11.2026), "klassik" = Neon bis 11/2026 (setzt vite.config.mjs beim Bau) */
+    :root { --grund: #15121F; --text: #F1ECDF; --neben: #B3ADA6; --knopf: #7CC4FF; --knopf-text: #15121F; --ecke: 0; }
+    [data-design="klassik"] { --grund: #0A0E27; --text: #C9D1D9; --neben: #8b949e; --knopf: #00D9FF; --knopf-text: #0A0E27; --ecke: 8px; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--grund); color: var(--text);
+           font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 24px; box-sizing: border-box; text-align: center; }
+    img { width: 72px; height: 72px; image-rendering: pixelated; }
+    h1 { font-size: 20px; margin: 16px 0 8px; }
+    p { margin: 0 0 20px; color: var(--neben); max-width: 320px; line-height: 1.5; }
+    button { background: var(--knopf); color: var(--knopf-text); border: 0; border-radius: var(--ecke); padding: 12px 20px; font-size: 16px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="/logo192.png" alt="">
+    <h1>Gerade keine Verbindung</h1>
+    <p>CrewKit braucht Internet. Sobald du wieder online bist, geht es weiter.</p>
+    <button type="button" onclick="location.reload()">Erneut versuchen</button>
+  </main>
+</body>
+</html>
